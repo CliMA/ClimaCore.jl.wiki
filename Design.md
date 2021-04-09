@@ -4,6 +4,7 @@
 
 - separate data layout from interface
 - make it easier to use smaller pieces of code
+- make the code / physics easier to understand
 - separate vertical and horizontal where possible:
   - horizontal:
      - will be spectral element
