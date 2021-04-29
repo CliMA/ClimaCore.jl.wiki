@@ -1,3 +1,5 @@
+
+***
 # Design
 
 ## Aims
@@ -185,4 +187,48 @@ idea field element type can be one of:
    - should _not_ support vector coefficients to avoid e.g. adding two SphericalCartesian objects at different locations
 
 
+### Composable operations
 
+Can we compose kernels by combining multiple operations, such as broadcasting and tensor product operations.
+
+1. gradient:
+   1. extract/ compute X to shared memory
+   2. synchronize
+   3. tensor product
+      ```
+      A1 = (D ⊗ I) * X
+      A2 = (I ⊗ D) * X
+      ```
+   4. combine
+      ```
+      ∂ξ∂x .* Covariant(A1,A2)
+      ```
+
+2. strong divergence
+   1. map to shared memory
+      ```
+      C1 = J .* contravariant1(V)
+      C2 = J .* contravariant1(V)
+      ```
+   2. synchronize
+   3. tensor
+      ```
+      D1 = (D ⊗ I) * C1
+      D2 = (I ⊗ D) * C1
+      ```
+   4. combine
+      ```
+      (D1 .+ D2) ./ J
+      ```
+3. filtering / interpolation
+   1. compute/load to shared memory
+   2. synchronize
+   3. tensor dimension 1 to shared meory
+      ```
+      A = (F ⊗ I) * X
+      ```
+   4. synchronize
+   5. tensor dimension 2
+      ```
+      Y = (I ⊗ F) * A
+      ```
