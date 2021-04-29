@@ -211,10 +211,10 @@ Can we compose kernels by combining multiple operations, such as broadcasting an
       C2 = J .* contravariant1(V)
       ```
    2. synchronize
-   3. tensor
+   3. tensor on each matrix
       ```
       D1 = (D ⊗ I) * C1
-      D2 = (I ⊗ D) * C1
+      D2 = (I ⊗ D) * C2
       ```
    4. combine
       ```
