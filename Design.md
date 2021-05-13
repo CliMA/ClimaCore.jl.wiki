@@ -232,3 +232,95 @@ Can we compose kernels by combining multiple operations, such as broadcasting an
       ```
       Y = (I ⊗ F) * A
       ```
+
+# Next steps
+
+1. add (optional) surface geometry data structure to mesh
+     - IFH data structure: separate internal/boundary
+     - DG we need at all faces
+     - CG we only need at boundary faces
+
+2. horizontal boundary conditions for CG/DG
+   - effectively we need a way to prescribe boundary fluxes
+
+3. Additional operators
+  - Curl
+  - Hyperdiffusion
+    - scalars, vectors, tensors
+
+4. high-level CG/DG divergence function: would specify
+   - input fields
+   - flux function
+   - numerical flux function for DG
+   - boundary fluxes
+   - additional options 
+     - integration mesh for overintegration
+     - hyperdiffusion   
+
+5. Mesh warping (dependent on 1)
+  - flat horizontal to check metric terms
+     - e.g. apply a sinusoid to x1
+  - Cubed-sphere mesh
+     - equiangular
+     - S2 geometry
+
+6. Vertical column standalone (dependent 1) (Charlie, Daniel)
+   - add Column data structure
+       VF to DataLayouts
+   - finite difference mesh
+      - heights of edges
+      - heights of centers (can be computed)
+      - number of ghost points top & bottom
+      - handle flipped indexing
+        ocean/land top down, atmos bottom up
+   - fields stored at centers or faces
+   - stencils for interpolation / gradients
+   - boundary conditions: support for ghost points
+   - diffusion example
+   - implicit solvers
+   - vertical definite & indefinite integrals
+
+7. Integrated vertical/horizontal model
+   - hybrid mesh
+   - implicit solver for multiple columns
+
+
+8. Performance and Parallelism
+  - Profiling/track allocations
+  - CPU threading
+    - may need to disable GC
+    - volume: can @threads for h = 1:Nh
+    - faces: will need to avoid race conditions
+       - partition into non-overlapping face groups
+       - duplicate work (matching current ClimateMachine model)
+  - GPU support
+    - CG Bicleky jet (Sriharsha)
+
+  - Distributed Memory / MPI
+    - what is the object that determines the distribution mechanism
+       - topology at the lowest level
+
+    - only need to worry about horizontal
+    - Ghost exchange
+      - DG ghost faces
+      - CG ghost columns
+      - (optional) Reusing shared buffers (e.g. for multistage RK)
+      - (optional) Index directly into receive buffer
+    - Allreduce to compute norms
+    - Broadcast
+
+
+
+Test cases to add
+ - vector invariant bickley jet
+ - wave / advection-diffusion
+ - isentropic vortex
+ - non Cartesian vectors
+
+
+Initial GPU kernel development:
+
+    - Get bickley jet working with CG
+        - Need specalized operators for DSS, divergence kernels
+    - Get bickley jet working with DG
+        - Need specialized operators for DG weak divergence, numerical fluxes
