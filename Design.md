@@ -264,7 +264,7 @@ Can we compose kernels by combining multiple operations, such as broadcasting an
      - equiangular
      - S2 geometry
 
-6. Vertical column standalone (dependent 1) (Charlie, Daniel)
+6. Vertical column standalone (dependent 1) (Charlie, Dennis)
    - add Column data structure
        VF to DataLayouts
    - finite difference mesh
@@ -276,10 +276,10 @@ Can we compose kernels by combining multiple operations, such as broadcasting an
    - fields stored at centers or faces
    - stencils for interpolation / gradients
    - diffusion example
-   - implicit solvers
-   - vertical definite & indefinite integrals
+   - aim for Ekman layer, stable boundary layer (Ignacio, Yair)
 
 7. Boundary conditions for the vertical
+   - Identify people (Charlie, ?)
    - Higher-level interface
    - Identify required functionality
 
