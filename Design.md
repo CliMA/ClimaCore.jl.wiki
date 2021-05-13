@@ -275,17 +275,19 @@ Can we compose kernels by combining multiple operations, such as broadcasting an
         ocean/land top down, atmos bottom up
    - fields stored at centers or faces
    - stencils for interpolation / gradients
-   - boundary conditions: support for ghost points
    - diffusion example
    - implicit solvers
    - vertical definite & indefinite integrals
 
-7. Integrated vertical/horizontal model
+7. Boundary conditions for the vertical
+   - Higher-level interface
+   - Identify required functionality
+
+8. Integrated vertical/horizontal model
    - hybrid mesh
    - implicit solver for multiple columns
 
-
-8. Performance and Parallelism
+9. Performance and Parallelism
   - Profiling/track allocations
   - CPU threading
     - may need to disable GC
