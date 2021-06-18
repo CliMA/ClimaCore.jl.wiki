@@ -1,5 +1,7 @@
 # How Julia broadcasting works
 
+Interface: https://docs.julialang.org/en/v1/manual/interfaces/#man-interfaces-broadcasting
+
 1. [`broadcasted(f, args...)`](https://github.com/JuliaLang/julia/blob/v1.6.1/base/broadcast.jl#L1298-L1301)
   - each `arg` in `args` calls `arg = broadcastable(arg)`
   - call `S = combine_styles(args...)`
