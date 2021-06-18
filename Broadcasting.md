@@ -16,7 +16,7 @@
     - `bc = instantiate(bc)`: constructs or checks the axes:
       - if `bc.axes` is `nothing`, calls `combine_axes(bc.args...)`
         - this calls `axes(arg)` on each `arg`
-        - combines them with `broadcast_shape(ax1, ax2, ...)
+        - combines them with `broadcast_shape(ax1, ax2, ...)`
           - currently only defined for `Tuple` arguments
           - handles the array broadcasting semantics
             - length 1 axes can be extended
