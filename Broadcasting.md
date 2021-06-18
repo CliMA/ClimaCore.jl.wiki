@@ -34,7 +34,7 @@
           - if `bc` is broadcasting a scalar, it handles it specially
           - otherwise
             - it converts `bc = Broadcasted{Nothing}(bc.f, bc.args, bc.axes)`
-            - calls `copyto!(dest, bc)
+            - calls `copyto!(dest, bc)`
               - if `identity.(arg)`, calls `copyto!(dest, arg)`
               - `bc = preprocess(destm bc)`
                 - checks if each `arg` aliases with `dest`
