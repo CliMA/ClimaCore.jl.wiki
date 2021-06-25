@@ -11,13 +11,16 @@ Some docs here: https://diffeq.sciml.ai/dev/features/linear_nonlinear/
 
     a. [`nf = nlsolve_f(f, alg)`](https://github.com/SciML/OrdinaryDiffEq.jl/blob/v5.59.1/src/integrators/integrator_utils.jl#L390), which extracts the implicit part if using a `SplitFunction` 
 
-    b. `SciMLBase.islinear(f)`: this appears to only be `true` if `f` (or `f.f1`) is an [`AbstractDiffEqOperator`](https://diffeq.sciml.ai/dev/features/diffeq_operator/) that `isconstant`? If so, then it sets `uf` and `jac_config` to `nothing`, and calls `linsolve(Val{:init},nf,u)`
+    b. `SciMLBase.islinear(f)`: this appears to only be `true` if `f` (or `f.f1`) is an [`AbstractDiffEqOperator`](https://diffeq.sciml.ai/dev/features/diffeq_operator/) that `isconstant`? 
 
-    c. [`build_uf`](https://github.com/SciML/OrdinaryDiffEq.jl/blob/v5.59.1/src/derivative_utils.jl#L599): returns a [`SciMLBase.UJacobianWrapper`](https://github.com/SciML/SciMLBase.jl/blob/v1.13.6/src/function_wrappers.jl#L9-L16), which captures the function, parameter and time, and can be called with just `(dest, src)` args (to make it easier to use the AD tools I assume?).
+     - If so, then it sets `uf` and `jac_config` to `nothing`, and calls `linsolve(Val{:init},nf,u)`. Otherwise...
+
+     - [`uf = build_uf(alg,nf,t,p,Val(true))`](https://github.com/SciML/OrdinaryDiffEq.jl/blob/v5.59.1/src/derivative_utils.jl#L599): returns a [`SciMLBase.UJacobianWrapper`](https://github.com/SciML/SciMLBase.jl/blob/v1.13.6/src/function_wrappers.jl#L9-L16), which captures the function, parameter and time, and can be called with just `(dest, src)` args (to make it easier to use the AD tools I assume?).
+
+     - [`jac_config = build_jac_config(alg,nf,uf,du1,uprev,u,ztmp,dz)`](https://github.com/SciML/OrdinaryDiffEq.jl/blob/v5.59.1/src/derivative_wrappers.jl): I think it allocates the cache for forming the Jacobian matrix?
 
     c. [`build_J_W`](https://github.com/SciML/OrdinaryDiffEq.jl/blob/v5.59.1/src/derivative_utils.jl#L567-L597): 
 
-       - [`islinearfunction(f, alg)`]()
-
+     - [`islinearfunction(f, alg)`](https://github.com/SciML/OrdinaryDiffEq.jl/blob/v5.59.1/src/derivative_utils.jl#L344-L348): "return the tuple `(is_linear_wrt_odealg, islinearodefunction)`.": 2nd is true if `islinear(f)`, 1st if 2nd or `alg isa SplitAlgorithms` and `islinear(f.f1.f)`?
 
     Returns `NLNewtonConstantCache` object
