@@ -23,7 +23,17 @@ Some docs here: https://diffeq.sciml.ai/dev/features/linear_nonlinear/
 
      - [`islinearfunction(f, alg)`](https://github.com/SciML/OrdinaryDiffEq.jl/blob/v5.59.1/src/derivative_utils.jl#L344-L348): "return the tuple `(is_linear_wrt_odealg, islinearodefunction)`.": 2nd is true if `islinear(f)`, 1st if 2nd or `alg isa SplitAlgorithms` and `islinear(f.f1.f)`?
 
-    Returns a tuple
+     - One of:
+
+       - if `f.jac_prototype isa DiffEqBase.AbstractDiffEqLinearOperator`: `W = WOperator{IIP}(f, u, dt)`, `J = W.J`
+
+       - if `f.jac_prototype !== nothing`: `J = similar(f.jac_prototype)`; `W = similar(J)`
+
+       - if `islin`: unwrap `f` if split; wrap in `DiffEqArrayOperator` to get `J`; `W = WOperator{IIP}(f.mass_matrix, dt, J, u)`
+
+       - otherwise `J = ArrayInterface.zeromatrix(u)`; `W = similar(J)`.
+
+    Returns `J, W`
 
     d. `nlcache = NLNewtonConstantCache` object
 
