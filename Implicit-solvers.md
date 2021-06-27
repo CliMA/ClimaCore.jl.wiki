@@ -23,6 +23,8 @@ Some docs here: https://diffeq.sciml.ai/dev/features/linear_nonlinear/
 
      - [`islinearfunction(f, alg)`](https://github.com/SciML/OrdinaryDiffEq.jl/blob/v5.59.1/src/derivative_utils.jl#L344-L348): "return the tuple `(is_linear_wrt_odealg, islinearodefunction)`.": 2nd is true if `islinear(f)`, 1st if 2nd or `alg isa SplitAlgorithms` and `islinear(f.f1.f)`?
 
+    Returns a tuple
+
     d. `nlcache = NLNewtonConstantCache` object
 
     e. returns `NLSolver` object.
