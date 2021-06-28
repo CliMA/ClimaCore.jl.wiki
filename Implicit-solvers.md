@@ -1,9 +1,36 @@
-Some docs here: https://diffeq.sciml.ai/dev/features/linear_nonlinear/
+Some very limited docs of the [linear solvers](https://diffeq.sciml.ai/dev/features/linear_nonlinear/).
 
-## nonlinear
-as used by `SBDF` (which includes `IMEXEuler`)
+Similarly, some docs for [`AbstractDiffEqOperator`s](https://diffeq.sciml.ai/dev/features/diffeq_operator/).
 
-### initialization
+## Linear
+
+e.g. as used by `Rosenbrock23`:
+
+### Initialization
+[`alg_cache`](https://github.com/SciML/OrdinaryDiffEq.jl/blob/v5.59.1/src/caches/rosenbrock_caches.jl#L57)
+
+- `J,W = build_J_W(alg,u,uprev,p,t,dt,f,uEltypeNoUnits,Val(true))`
+- `tf = TimeGradientWrapper(f,uprev,p)`
+- `uf = UJacobianWrapper(f,t,p)`
+- `alg.linsolve(Val{:init},uf,u)`
+- `build_grad_config(alg,f,tf,du1,t)`
+- `build_jac_config(alg,f,uf,du1,uprev,u,tmp,du2,Val(false))`
+
+### Running
+
+[`perform_step!`](https://github.com/SciML/OrdinaryDiffEq.jl/blob/v5.59.1/src/perform_step/rosenbrock_perform_step.jl#L26)
+- `new_W = calc_rosenbrock_differentiation!(integrator, cache, γ, γ, repeat_step, false)`
+- `calculate_residuals!`
+- `cache.linsolve(vec(k₁), W, vec(linsolve_tmp), new_W, Pl=DiffEqBase.ScaleVector(weight, true), Pr=DiffEqBase.ScaleVector(weight, false), eltol=opts.reltol)`
+
+
+
+### Running
+
+## Nonlinear
+e.g. as used by `SBDF` (which includes `IMEXEuler`)
+
+### Initialization
 
 1. [`OrdinaryDiffEq.alg_cache`](https://github.com/SciML/OrdinaryDiffEq.jl/blob/v5.59.1/src/caches/bdf_caches.jl#L96-L114)
   - `Val{true}` implies it operates in-place
@@ -40,7 +67,7 @@ as used by `SBDF` (which includes `IMEXEuler`)
 
     e. returns `NLSolver` object.
 
-### running
+### Running
 
 1. [`perform_step!`](https://github.com/SciML/OrdinaryDiffEq.jl/blob/v5.59.1/src/perform_step/bdf_perform_step.jl#L251):
 
