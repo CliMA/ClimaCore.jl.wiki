@@ -104,7 +104,13 @@ e.g. as used by `SBDF` (which includes `IMEXEuler`)
   - if `get_new_W!(nlsolver)`
     - `initial_η(nlsolver, integrator)`
   - `for iter in 1:maxiters`
-    - `compute_step!(nlsolver, integrator)`
+    - [`compute_step!(nlsolver, integrator)`](https://github.com/SciML/OrdinaryDiffEq.jl/blob/v5.59.1/src/nlsolve/newton.jl#L112)
+      - [docstring](https://github.com/SciML/OrdinaryDiffEq.jl/blob/v5.59.1/src/nlsolve/newton.jl#L28-L49) references [research note](https://github.com/SciML/DiffEqDevMaterials/blob/master/newton/output/main.pdf)
+      - evaluates `f`
+      - if `W isa DiffEqBase.AbstractDiffEqLinearOperator`, calls `update_coefficients!(W, ustep, p, tstep)`
+      - `linsolve(vec(dz), W, b, iter == 1 && new_W; Pl=DiffEqBase.ScaleVector(weight, true), Pr=DiffEqBase.ScaleVector(weight, false), reltol=reltol)`
+      - checks residuals
+
     - check divergence
     - `apply_step!(nlsolver, integrator)`
     - check convergence
