@@ -47,28 +47,28 @@ Some docs here: https://diffeq.sciml.ai/dev/features/linear_nonlinear/
 
   a. [`update_W!`](https://github.com/SciML/OrdinaryDiffEq.jl/blob/v5.59.1/src/derivative_utils.jl#L536)
 
-    - [`calc_W!`](https://github.com/SciML/OrdinaryDiffEq.jl/blob/v5.59.1/src/derivative_utils.jl#L422) with `transform=true`
+   - [`calc_W!`](https://github.com/SciML/OrdinaryDiffEq.jl/blob/v5.59.1/src/derivative_utils.jl#L422) with `transform=true`
 
-      - if `DiffEqBase.has_Wfact_t(f)`
+     - if `DiffEqBase.has_Wfact_t(f)`
 
-        - `set_W_γdt!(nlsolver, dtgamma)`
+       - `set_W_γdt!(nlsolver, dtgamma)`
 
-      - otherwise:
+     - otherwise:
 
-        - `do_newJW`
+       - `do_newJW`
 
-        - if `W isa WOperator`:
+       - if `W isa WOperator`:
 
-          - `DiffEqBase.update_coefficients!(W,uprev,p,t)`
+         - `DiffEqBase.update_coefficients!(W,uprev,p,t)`
 
-        - otherwise
+       - otherwise
 
-          - `calc_J!(J, integrator, lcache)` if `J` changed in `do_newJW`
+         - `calc_J!(J, integrator, lcache)` if `J` changed in `do_newJW`
 
-          - `update_coefficients!(mass_matrix,uprev,p,t)`
+         - `update_coefficients!(mass_matrix,uprev,p,t)`
 
-          - `jacobian2W!(W, mass_matrix, dtgamma, J, W_transform)` if `W` changed in `do_newJW`
+         - `jacobian2W!(W, mass_matrix, dtgamma, J, W_transform)` if `W` changed in `do_newJW`
 
-          - `set_new_W!(nlsolver, new_W)`
+         - `set_new_W!(nlsolver, new_W)`
 
-          - `set_W_γdt!(nlsolver, dtgamma)` if `W` changed in `do_newJW`
+         - `set_W_γdt!(nlsolver, dtgamma)` if `W` changed in `do_newJW`
