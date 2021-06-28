@@ -55,6 +55,9 @@ e.g. as used by `SBDF` (which includes `IMEXEuler`)
 
        - if `f.jac_prototype isa DiffEqBase.AbstractDiffEqLinearOperator`: `W = WOperator{IIP}(f, u, dt)`, `J = W.J`
 
+          - [`WOperator`](https://github.com/SciML/OrdinaryDiffEq.jl/blob/v5.59.1/src/derivative_utils.jl)
+
+
        - if `f.jac_prototype !== nothing`: `J = similar(f.jac_prototype)`; `W = similar(J)`
 
        - if `islin`: unwrap `f` if split; wrap in `DiffEqArrayOperator` to get `J`; `W = WOperator{IIP}(f.mass_matrix, dt, J, u)`
