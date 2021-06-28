@@ -1,6 +1,7 @@
 Some docs here: https://diffeq.sciml.ai/dev/features/linear_nonlinear/
 
 ## nonlinear
+as used by `SBDF` (which includes `IMEXEuler`)
 
 ### initialization
 
