@@ -55,7 +55,16 @@ e.g. as used by `SBDF` (which includes `IMEXEuler`)
 
        - if `f.jac_prototype isa DiffEqBase.AbstractDiffEqLinearOperator`: `W = WOperator{IIP}(f, u, dt)`, `J = W.J`
 
-          - [`WOperator`](https://github.com/SciML/OrdinaryDiffEq.jl/blob/v5.59.1/src/derivative_utils.jl)
+          - [`WOperator`](https://github.com/SciML/OrdinaryDiffEq.jl/blob/v5.59.1/src/derivative_utils.jl#L156):
+
+            > A linear operator that represents the W matrix of an ODEProblem, defined as
+            > ```math
+            > W = MM - \\gamma J
+            > ```
+            > or, if `transform=true`:
+            > ```math
+            > W = \\frac{1}{\\gamma}MM - J
+            > ```
 
 
        - if `f.jac_prototype !== nothing`: `J = similar(f.jac_prototype)`; `W = similar(J)`
