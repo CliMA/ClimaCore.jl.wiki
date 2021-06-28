@@ -45,30 +45,27 @@ Some docs here: https://diffeq.sciml.ai/dev/features/linear_nonlinear/
 
 2. [`nlsolve!`](https://github.com/SciML/OrdinaryDiffEq.jl/blob/v5.59.1/src/nlsolve/nlsolve.jl#L10)
 
-  a. [`update_W!`](https://github.com/SciML/OrdinaryDiffEq.jl/blob/v5.59.1/src/derivative_utils.jl#L536)
-
+  - [`update_W!`](https://github.com/SciML/OrdinaryDiffEq.jl/blob/v5.59.1/src/derivative_utils.jl#L536)
    - [`calc_W!`](https://github.com/SciML/OrdinaryDiffEq.jl/blob/v5.59.1/src/derivative_utils.jl#L422) with `transform=true`
-
      - if `DiffEqBase.has_Wfact_t(f)`
-
        - `set_W_γdt!(nlsolver, dtgamma)`
-
      - otherwise:
-
        - `do_newJW`
-
        - if `W isa WOperator`:
-
          - `DiffEqBase.update_coefficients!(W,uprev,p,t)`
-
        - otherwise
-
          - `calc_J!(J, integrator, lcache)` if `J` changed in `do_newJW`
-
          - `update_coefficients!(mass_matrix,uprev,p,t)`
-
          - `jacobian2W!(W, mass_matrix, dtgamma, J, W_transform)` if `W` changed in `do_newJW`
-
          - `set_new_W!(nlsolver, new_W)`
-
          - `set_W_γdt!(nlsolver, dtgamma)` if `W` changed in `do_newJW`
+
+  - `initialize!(nlsolver, integrator)`
+  - if `get_new_W!(nlsolver)`
+    - `initial_η(nlsolver, integrator)`
+  - `for iter in 1:maxiters`
+    - `compute_step!(nlsolver, integrator)`
+    - check divergence
+    - `apply_step!(nlsolver, integrator)`
+    - check convergence
+  - `postamble!(nlsolver, integrator)`
