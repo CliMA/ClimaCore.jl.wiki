@@ -40,6 +40,7 @@ e.g. as used by `SBDF` (which includes `IMEXEuler`)
     a. [`nf = nlsolve_f(f, alg)`](https://github.com/SciML/OrdinaryDiffEq.jl/blob/v5.59.1/src/integrators/integrator_utils.jl#L390), which extracts the implicit part if using a `SplitFunction` 
 
     b. `SciMLBase.islinear(f)`: this appears to only be `true` if `f` (or `f.f1`) is an [`AbstractDiffEqOperator`](https://diffeq.sciml.ai/dev/features/diffeq_operator/) that `isconstant`? 
+     - `isconstant(::DiffEqArrayOperator)` if it uses the default `update_func`
 
      - If so, then it sets `uf` and `jac_config` to `nothing`, and calls `linsolve(Val{:init},nf,u)`. Otherwise...
 
