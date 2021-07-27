@@ -31,10 +31,10 @@ Currently ClimaCore:
   b. via polynomial interpolations (a la ClimateMachine)
   c. Guba (specific to sphere: bilinear interpolate, re-normalize)
 
-# Fully 
+# Fully unstructured...
 
-Key idea:
- - a warped mesh has an underlying flat mesh
+# Key ideas
+ - a warped mesh has an underlying "flat" mesh, with a warping function from `(flatcoord, facet) -> coord`
  - placing quadrature points/dofs & grid refinement require a flat mesh
    - alternatively we can place quadrature points like HOMME
  - topology/connectivity depends only on the flat mesh (can use standard grid partitioning)
