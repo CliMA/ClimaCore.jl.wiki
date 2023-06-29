@@ -4,34 +4,38 @@
 
 Consider the following dense matrix:
 ```math
-matrix = 
+dense_matrix = 
 \begin{bmatrix}
 6 & 0 & 7 & 0\\0 & 0 & 1 & 0\\-8 & 3 & 0 & 0\\0 & 0 & 5 & -2
 \end{bmatrix}
 ```
 
-Using Julia's sparse matrix representation, this would be represented as the following collection of integers and vectors:
+We can use Julia's sparse matrix representation to store the dense matrix as a collection of integers and vectors instead:
 
-> sparse = SparseMatrixCSC(matrix)
+```
+using SparseArrays
+dense_matrix = [6 0 7 0; 0 0 1 0; -8 3 0 0; 0 0 5 -2]
+sparse_matrix = SparseMatrixCSC(dense_matrix)
+```
 
-> sparse.m: 4
+> sparse_matrix.m: 4
 
-> sparse.n: 4
+> sparse_matrix.n: 4
 
-> sparse.nzval: `[-6 7 1 -8 3 5 -2]`, with length 7
+> sparse_matrix.nzval: `[-6 7 1 -8 3 5 -2]`, with length 7
 
-> sparse.rowval: `[1 3 3 1 2 4 4]` with length 7 (`= |sparse.nzval|`)
+> sparse_matrix.rowval: `[1 3 3 1 2 4 4]` with length 7 (`= |sparse_matrix.nzval|`)
 
-> sparse.colptr: `[1 3 4 7 8]` with length 5 (`= sparse.n + 1`)
+> sparse_matrix.colptr: `[1 3 4 7 8]` with length 5 (`= sparse_matrix.n + 1`)
 
-Here, m and n are the number of rows and columns in `sparse`, respectively.
+Here, m and n are the number of rows and columns in `sparse_matrix`, respectively.
 
-`sparse.nzval` is a vector containing the nonzero values of `matrix`.
+`sparse_matrix.nzval` is a vector containing the nonzero values of `dense_matrix`.
 
-`sparse.rowval` is a vector containing the row indices of the nonzero values of `matrix`. That is, `sparse.rowval[i]` gives the row index of the value `sparse.nzval[i]` in the original dense `matrix`.
+`sparse_matrix.rowval` is a vector containing the row indices of the nonzero values of `dense_matrix`. That is, `sparse_matrix.rowval[i]` gives the row index of the value `sparse_matrix.nzval[i]` in the original `dense_matrix`.
 
-`sparse.colptr` is a vector containing the indices into `sparse.nzval` of the first nonzero value in each column of the dense `matrix`, as well as a final bound which is 1 larger than the largest index of `sparse.nzval` (i.e. `|sparse.nzval| + 1`). Values from column `j` in the original dense `matrix` will have indices in `sparse.nzval` in the range `[sparse.colptr[j], sparse.colptr[j+1])`.
-Because this vector contains one index for each column of the original matrix and one extra bound value, its length is always `n + 1`. This is perhaps a less intuitive approach than storing all the column indices into the original dense `matrix` would be (as is done for `rowval`), but it encodes sufficient information for the user to be able to recover the dense matrix from the sparse representation, and requires storing fewer numbers than storing all column indices would.
+`sparse_matrix.colptr` is a vector containing the indices into `sparse_matrix.nzval` of the first nonzero value in each column of the `dense_matrix`, as well as a final bound which is 1 larger than the largest index of `sparse_matrix.nzval` (i.e. `|sparse_matrix.nzval| + 1`). Values from column `j` in the original `dense_matrix` will have indices in `sparse_matrix.nzval` in the range `[sparse_matrix.colptr[j], sparse_matrix.colptr[j+1])`.
+Because this vector contains one index for each column of the original matrix and one extra bound value, its length is always `n + 1`. This is perhaps a less intuitive approach than storing all the column indices into the original `dense_matrix` would be (as is done for `rowval`), but it encodes sufficient information for the user to be able to recover the dense matrix from the sparse representation, and requires storing fewer numbers than storing all column indices would.
 
 These fields provide all the necessary information to index into a sparse matrix, or to convert a sparse matrix to the corresponding dense matrix.
 
