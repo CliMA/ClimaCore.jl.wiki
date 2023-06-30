@@ -4,7 +4,7 @@
 
 Consider the following dense matrix:
 ```math
-dense_matrix = 
+dense\_matrix = 
 \begin{bmatrix}
 6 & 0 & 7 & 0\\0 & 0 & 1 & 0\\-8 & 3 & 0 & 0\\0 & 0 & 5 & -2
 \end{bmatrix}
@@ -38,6 +38,22 @@ Here, m and n are the number of rows and columns in `sparse_matrix`, respectivel
 Because this vector contains one index for each column of the original matrix and one extra bound value, its length is always `n + 1`. This is perhaps a less intuitive approach than storing all the column indices into the original `dense_matrix` would be (as is done for `rowval`), but it encodes sufficient information for the user to be able to recover the dense matrix from the sparse representation, and requires storing fewer numbers than storing all column indices would.
 
 These fields provide all the necessary information to index into a sparse matrix, or to convert a sparse matrix to the corresponding dense matrix.
+
+
+### A more complicated example
+Consider the case where we want to remap from a source space with 1 element in the vertical, 2 elements in the horizontal, and 3 nodes per element (nex = 1, ney = 2, nq = 3), to a target space with 1 element in the vertical, 3 elements in the horizontal, and 3 nodes per element (nex = 1, ney = 3, nq = 3). The source space has 2 * 3^2 = 18 nodes total, and the target space has 3 * 3^2 = 27 nodes total.
+
+The weight matrix used to map between these spaces will accordingly have 18 columns (corresponding to the nodes of the source space) and 27 rows (corresponding to the nodes of the target space).
+
+The weight matrix for the mapping can be represented as a sparse matrix, and will have the following properties:
+
+> weights.m = 27
+
+> weights.n = 18
+
+> length(weights.colptr) = 19 = weights.n + 1
+
+> length(weights.rowval) = length(weights.nzval) = 96
 
 ### See also
 [Julia's SparseMatrixCSC documentation](https://docs.julialang.org/en/v1/stdlib/SparseArrays/#man-csc)
