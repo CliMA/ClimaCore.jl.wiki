@@ -57,3 +57,38 @@ The weight matrix for the mapping can be represented as a sparse matrix, and wil
 
 ### See also
 [Julia's SparseMatrixCSC documentation](https://docs.julialang.org/en/v1/stdlib/SparseArrays/#man-csc)
+
+
+# Indexing Conventions
+## Element Indexing
+### Global Indices
+* Integer providing element ordering globally across all processes
+### Local Indices
+* Integer providing element ordering locally within each process
+* For a serial space, this is the same as the global index
+* Note that when working on a distributed space, each element is fully contained within one process. There is no overlap of elements across multiple processes.
+* The number of local indices across all processes is equal to the number of global indices for a distributed space.
+
+### Cartesian Indices
+* A tuple `(elem_x, elem_y)` that provides a unique indexing for each element
+
+## Nodal Indexing
+### Redundant Indexing
+* Constructed by traversing all nodes, keeping a counter of node number. For each node, assign it the node number and increment by 1 after each assignment
+* This results in multiple number assignments for nodes which exist at the boundary of more than one element, since these nodes are effectively duplicated for each element they appear within.
+### Unique Indexing
+* Constructed similarly to redundant indices, except that nodes which already have numbers are skipped
+* This results in a single unique index for each node, even those which appear in multiple elements
+
+TODO add diagram showing indices
+
+## Conventions used by ClimaCore, TempestRemap
+### ClimaCore
+* Local element indices (usually denoted by `lidx`)
+* Redundant node indices
+* Typically applies space filling curve for element ordering
+
+### TempestRemap
+* Unique global indices - one integer per node
+* Does not provide information about element indexing
+* Uses ordering of input topology
