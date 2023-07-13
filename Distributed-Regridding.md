@@ -63,14 +63,41 @@ The weight matrix for the mapping can be represented as a sparse matrix, and wil
 ## Element Indexing
 ### Global Indices
 * Integer providing element ordering globally across all processes
-### Local Indices
+
+### Local Indexing
 * Integer providing element ordering locally within each process
 * For a serial space, this is the same as the global index
 * Note that when working on a distributed space, each element is fully contained within one process. There is no overlap of elements across multiple processes.
 * The number of local indices across all processes is equal to the number of global indices for a distributed space.
 
-### Cartesian Indices
+### Cartesian Indexing
 * A tuple `(elem_x, elem_y)` that provides a unique indexing for each element
+
+### Element Indexing Example
+The example below shows the global indices (`gidx`), local indices (`lidx`), and Cartesian indices (`CI`) for 6 elements. These elements are divided among two processes (`PID`s) for the local indexing.
+
+A few notes on this example:
+* The global indices (and therefore the local indices) are ordered based on a space-filling curve, as is typically used in ClimaCore.
+* The Cartesian indices do not use a space-filling curve since they're based on the x and y positions of each element.
+* The 3 elements in the bottom row are on `PID 1`. The 3 elements in the top row are on `PID 2`. Because there are 3 elements on each process, the `lidx` indices for each row (process) are in the range `[1, 3]`.
+  * Note that the elements in each row will not necessarily all be on the same process. For example, if we had 3 processes instead of 2, this would not be the case.
+* The ordering of `lidx` indices follows the ordering of `gidx` indices even across processes. This is because we first specify the ordering of global `gidx` indices (here, using a space-filling curve), then partition elements by process, then assign `lidx` to each element of a process starting at 1 and following the order of `gidx`.
+
+```
+        --------------------------------------------
+        |             |             |              |
+        |  gidx = 6   |  gidx = 5   |  gidx = 4    |
+        |  lidx = 3   |  lidx = 2   |  lidx = 1    |
+        | CI = (2, 1) | CI = (2, 2) |  CI = (2, 3) |
+        |             |             |              |  PID 2
+- - - - -------------------------------------------- - - - -
+        |             |             |              |  PID 1
+        |  gidx = 1   |  gidx = 2   |  gidx = 3    |
+        |  lidx = 1   |  lidx = 2   |  lidx = 3    |
+        | CI = (1, 1) | CI = (1, 2) |  CI = (1, 3) |
+        |             |             |              |
+        --------------------------------------------
+```
 
 ## Nodal Indexing
 ### Redundant Indexing
