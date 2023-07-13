@@ -84,19 +84,19 @@ A few notes on this example:
   * Note that the elements in each row will not necessarily all be on the same process. For example, if we had 3 processes instead of 2, this would not be the case.
 
 ```
-        --------------------------------------------
-        |             |             |              |
-        |  gidx = 6   |  gidx = 5   |  gidx = 4    |
-        |  lidx = 3   |  lidx = 2   |  lidx = 1    |
-        | CI = (2, 1) | CI = (2, 2) |  CI = (2, 3) |
-        |             |             |              |  PID 2
-- - - - -------------------------------------------- - - - -
-        |             |             |              |  PID 1
-        |  gidx = 1   |  gidx = 2   |  gidx = 3    |
-        |  lidx = 1   |  lidx = 2   |  lidx = 3    |
-        | CI = (1, 1) | CI = (1, 2) |  CI = (1, 3) |
-        |             |             |              |
-        --------------------------------------------
+        -------------------------------------------
+        |             |             |             |
+        |  gidx = 6   |  gidx = 5   |  gidx = 4   |
+        |  lidx = 3   |  lidx = 2   |  lidx = 1   |
+        | CI = (2, 1) | CI = (2, 2) | CI = (2, 3) |
+        |             |             |             |  PID 2
+- - - - ------------------------------------------- - - - -
+        |             |             |             |  PID 1
+        |  gidx = 1   |  gidx = 2   |  gidx = 3   |
+        |  lidx = 1   |  lidx = 2   |  lidx = 3   |
+        | CI = (1, 1) | CI = (1, 2) | CI = (1, 3) |
+        |             |             |             |
+        -------------------------------------------
 ```
 
 ## Nodal Indexing
@@ -107,7 +107,24 @@ A few notes on this example:
 * Constructed similarly to redundant indices, except that nodes which already have numbers are skipped
 * This results in a single unique index for each node, even those which appear in multiple elements
 
-TODO add diagram showing indices
+### Nodal Indexing Example
+The example below shows the global redundant (blue) and unique (black) nodal indices for nodes on the mesh used in the previous example.
+
+The redundant indices are generated using the following algorithm:
+<pre>
+1. Initialize a `node_number = 1`
+2. Loop over global element indices `gidx` in ascending order. Do the following for each element:
+    a. Begin at the leftmost node in the bottom row, and traverse nodes left to right in each row, then traverse rows from the bottom to top.
+    b. At each node, assign this node the current `node_number`, then increment `node_number` by 1.
+</pre>
+
+The unique indices are generated using this algorithm with one change: in step 2b, if a node already has a value, it is not given an additional value and `node_number` is not incremented.
+
+A few notes on this example:
+* We could similarly show the _local_ redundant and unique indices of nodes in elements distributed across different processes. The counting algorithms are the same, with the only change that both types of indexing reset to 1 at the first node on a new process.
+* This example shows nodal indexing where the elements are ordered using a space-filling curve (as was shown in the element indexing example of the previous section).
+
+<img width="500" alt="nodal indexing diagram" src="https://github.com/CliMA/ClimaCore.jl/assets/51397186/181ac63b-66ee-415d-80b7-45de1dde931b">
 
 ## Conventions used by ClimaCore, TempestRemap
 ### ClimaCore
