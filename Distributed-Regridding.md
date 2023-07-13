@@ -62,26 +62,26 @@ The weight matrix for the mapping can be represented as a sparse matrix, and wil
 # Indexing Conventions
 ## Element Indexing
 ### Global Indices
-* Integer providing element ordering globally across all processes
+* Integer `gidx` providing element ordering globally across all processes
 
 ### Local Indexing
-* Integer providing element ordering locally within each process
+* Integer `lidx` providing element ordering locally within each process
 * For a serial space, this is the same as the global index
-* Note that when working on a distributed space, each element is fully contained within one process. There is no overlap of elements across multiple processes.
+* When working on a distributed space, each element is fully contained within one process. There is no overlap of a given element across multiple processes.
 * The number of local indices across all processes is equal to the number of global indices for a distributed space.
 
 ### Cartesian Indexing
-* A tuple `(elem_x, elem_y)` that provides a unique indexing for each element
+* A tuple of integers `(elem_x, elem_y)` that provides a unique indexing for each element
 
 ### Element Indexing Example
-The example below shows the global indices (`gidx`), local indices (`lidx`), and Cartesian indices (`CI`) for 6 elements. These elements are divided among two processes (`PID`s) for the local indexing.
+The example below shows the global indices (`gidx`), local indices (`lidx`), and Cartesian indices (`CI`) for a mesh of 6 elements. These elements are divided among two processes (`PID`s), which comes into play for the local indexing.
 
 A few notes on this example:
 * The global indices (and therefore the local indices) are ordered based on a space-filling curve, as is typically used in ClimaCore.
+  * The ordering of `lidx` indices follows the ordering of `gidx` indices even across processes. This is because we first specify the ordering of global `gidx` indices (here, using a space-filling curve), then partition elements by process, then assign `lidx` to each element of a process starting at 1 and following the order of `gidx`.
 * The Cartesian indices do not use a space-filling curve since they're based on the x and y positions of each element.
 * The 3 elements in the bottom row are on `PID 1`. The 3 elements in the top row are on `PID 2`. Because there are 3 elements on each process, the `lidx` indices for each row (process) are in the range `[1, 3]`.
   * Note that the elements in each row will not necessarily all be on the same process. For example, if we had 3 processes instead of 2, this would not be the case.
-* The ordering of `lidx` indices follows the ordering of `gidx` indices even across processes. This is because we first specify the ordering of global `gidx` indices (here, using a space-filling curve), then partition elements by process, then assign `lidx` to each element of a process starting at 1 and following the order of `gidx`.
 
 ```
         --------------------------------------------
