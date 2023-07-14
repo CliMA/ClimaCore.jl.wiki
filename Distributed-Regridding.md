@@ -40,10 +40,23 @@ Because this vector contains one index for each column of the original matrix an
 These fields provide all the necessary information to index into a sparse matrix, or to convert a sparse matrix to the corresponding dense matrix.
 
 
-### A more complicated example
+### A sparse weight matrix for regridding
 Consider the case where we want to remap from a source space with 1 element in the vertical, 2 elements in the horizontal, and 3 nodes per element (nex = 1, ney = 2, nq = 3), to a target space with 1 element in the vertical, 3 elements in the horizontal, and 3 nodes per element (nex = 1, ney = 3, nq = 3). The source space has 2 * 3^2 = 18 nodes total, and the target space has 3 * 3^2 = 27 nodes total.
 
-The weight matrix used to map between these spaces will accordingly have 18 columns (corresponding to the nodes of the source space) and 27 rows (corresponding to the nodes of the target space).
+This example is represented in the digram below, where each square is an element and each `*` is a node.
+
+```
+                source space                                     target space
+        -----------------------------             -------------------------------------------
+        |*     *     *|*     *     *|             |*     *     *|*     *     *|*     *     *|
+        |             |             |             |             |             |             |
+        |*     *     *|*     *     *|   ------>   |*     *     *|*     *     *|*     *     *|
+        |             |             |             |             |             |             |
+        |*     *     *|*     *     *|             |*     *     *|*     *     *|*     *     *|
+        -----------------------------             -------------------------------------------
+```
+
+The weight matrix used to map between these spaces will have 18 columns (corresponding to the nodes of the source space) and 27 rows (corresponding to the nodes of the target space).
 
 The weight matrix for the mapping can be represented as a sparse matrix, and will have the following properties:
 
@@ -61,7 +74,7 @@ The weight matrix for the mapping can be represented as a sparse matrix, and wil
 
 # Indexing Conventions
 ## Element Indexing
-### Global Indices
+### Global Indexing
 * Integer `gidx` providing element ordering globally across all processes
 
 ### Local Indexing
