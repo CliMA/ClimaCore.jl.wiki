@@ -73,6 +73,12 @@ The weight matrix for the mapping can be represented as a sparse matrix, and wil
 
 
 # Indexing Conventions
+ClimaCore uses the following hierarchy to build up a `Space` that fields can be defined on:
+* Domain: physical domain (rectangle, sphere, etc)
+* Mesh: adds elements on top of the domain, diving it into a type of grid
+* Topology: adds ordering to the elements of the mesh, contains information about whether the space is distributed
+* Space: adds nodes within elements of the topology
+
 ## Element Indexing
 ### Global Indexing
 * Integer `gidx` providing element ordering globally across all processes
