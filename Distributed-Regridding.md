@@ -2,7 +2,7 @@
 
 ### A simple example
 
-Consider the following dense matrix:
+Consider the following dense matrix representation of an example matrix:
 ```math
 dense\_matrix = 
 \begin{bmatrix}
@@ -22,19 +22,19 @@ sparse_matrix = SparseMatrixCSC(dense_matrix)
 
 > sparse_matrix.n: 4
 
-> sparse_matrix.nzval: `[-6 7 1 -8 3 5 -2]`, with length 7
+> sparse_matrix.nzval: `[-6 -8 3 7 1 5 -2]`, with length 7
 
 > sparse_matrix.rowval: `[1 3 3 1 2 4 4]` with length 7 (`= |sparse_matrix.nzval|`)
 
 > sparse_matrix.colptr: `[1 3 4 7 8]` with length 5 (`= sparse_matrix.n + 1`)
 
-Here, m and n are the number of rows and columns in `sparse_matrix`, respectively.
+Here, `m` and `n` are the number of rows and columns in `sparse_matrix`, respectively.
 
 `sparse_matrix.nzval` is a vector containing the nonzero values of `dense_matrix`.
 
 `sparse_matrix.rowval` is a vector containing the row indices of the nonzero values of `dense_matrix`. That is, `sparse_matrix.rowval[i]` gives the row index of the value `sparse_matrix.nzval[i]` in the original `dense_matrix`.
 
-`sparse_matrix.colptr` is a vector containing the indices into `sparse_matrix.nzval` of the first nonzero value in each column of the `dense_matrix`, as well as a final bound which is 1 larger than the largest index of `sparse_matrix.nzval` (i.e. `|sparse_matrix.nzval| + 1`). Values from column `j` in the original `dense_matrix` will have indices in `sparse_matrix.nzval` in the range `[sparse_matrix.colptr[j], sparse_matrix.colptr[j+1])`.
+`sparse_matrix.colptr` is a vector containing the indices into `sparse_matrix.nzval` of the first nonzero value in each column of the `dense_matrix`. It also contains a final bound which is 1 larger than the largest index of `sparse_matrix.nzval` (i.e. `|sparse_matrix.nzval| + 1`). Values from column `j` in the original `dense_matrix` will have indices in `sparse_matrix.nzval` in the range `[sparse_matrix.colptr[j], sparse_matrix.colptr[j+1])`.
 Because this vector contains one index for each column of the original matrix and one extra bound value, its length is always `n + 1`. This is perhaps a less intuitive approach than storing all the column indices into the original `dense_matrix` would be (as is done for `rowval`), but it encodes sufficient information for the user to be able to recover the dense matrix from the sparse representation, and requires storing fewer numbers than storing all column indices would.
 
 These fields provide all the necessary information to index into a sparse matrix, or to convert a sparse matrix to the corresponding dense matrix.
