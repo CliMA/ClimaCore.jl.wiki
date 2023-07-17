@@ -154,4 +154,4 @@ A few notes on this example:
 ### TempestRemap
 * Unique global indices - one integer per node
 * Does not provide information about element indexing
-* Uses ordering of input topology
+* Uses element ordering of input topology
