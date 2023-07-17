@@ -1,4 +1,5 @@
-# Sparse Matrix Representation in Julia (`SparseMatrixCSC`)
+# Sparse Matrices
+## Sparse Matrix Representation in Julia (`SparseMatrixCSC`)
 
 ### A simple example
 
@@ -22,7 +23,7 @@ sparse_matrix = SparseMatrixCSC(dense_matrix)
 
 > sparse_matrix.n: 4
 
-> sparse_matrix.nzval: `[-6 -8 3 7 1 5 -2]`, with length 7
+> sparse_matrix.nzval: `[6 -8 3 7 1 5 -2]`, with length 7
 
 > sparse_matrix.rowval: `[1 3 3 1 2 4 4]` with length 7 (`= |sparse_matrix.nzval|`)
 
@@ -71,6 +72,8 @@ The weight matrix for the mapping can be represented as a sparse matrix, and wil
 ### See also
 [Julia's SparseMatrixCSC documentation](https://docs.julialang.org/en/v1/stdlib/SparseArrays/#man-csc)
 
+## Sparse Matrix Representation in TempestRemap
+TempestRemap, which is written in C, doesn't use Julia's sparse matrix representation. Instead, it stores 3 arrays: one containing the nonzero values of the matrix (`S`), one containing the corresponding row values in the reconstructed matrix (`row`), and one containing the corresponding column values in the reconstructed matrix (`col`). That is, the nonzero weight stored in `S[i]` has row index `row[i]` and column index `col[i]` in the normal matrix representation.
 
 # Indexing Conventions
 ClimaCore uses the following hierarchy to build up a `Space` that fields can be defined on:
