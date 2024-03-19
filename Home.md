@@ -1,1 +1,1 @@
-Welcome to the ClimateMachineCore.jl wiki!
+Welcome to the ClimaCore.jl wiki!
